@@ -1,0 +1,11 @@
+export * from "./generated/api";
+export * from "./generated/types";
+export type { CreateAppointmentBody as CreateAppointmentBodyType } from "./generated/types/createAppointmentBody";
+export type { CreatePatientBody as CreatePatientBodyType } from "./generated/types/createPatientBody";
+export type { CreatePaymentBody as CreatePaymentBodyType } from "./generated/types/createPaymentBody";
+export type { CreateRecordBody as CreateRecordBodyType } from "./generated/types/createRecordBody";
+export type { UpdateAppointmentBody as UpdateAppointmentBodyType } from "./generated/types/updateAppointmentBody";
+export type { UpdatePatientBody as UpdatePatientBodyType } from "./generated/types/updatePatientBody";
+export type { UpdatePaymentBody as UpdatePaymentBodyType } from "./generated/types/updatePaymentBody";
+export type { UpdateRecordBody as UpdateRecordBodyType } from "./generated/types/updateRecordBody";
+export type { UploadDocumentBody as UploadDocumentBodyType } from "./generated/types/uploadDocumentBody";

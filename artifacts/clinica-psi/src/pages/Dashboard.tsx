@@ -11,10 +11,13 @@ export default function Dashboard() {
   const { data: monthlyRevenue } = useGetMonthlyRevenue({ year: new Date().getFullYear() });
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-foreground">Dashboard</h1>
-        <p className="text-sm text-muted-foreground mt-1">
+    <div className="p-5 sm:p-7 lg:p-8 max-w-7xl mx-auto space-y-7">
+      <div className="relative overflow-hidden rounded-[1.5rem] bg-[linear-gradient(115deg,#123d39_0%,#17685a_56%,#31836e_100%)] px-6 py-7 sm:px-8 sm:py-8 text-white shadow-xl shadow-emerald-950/10">
+        <div className="pointer-events-none absolute -right-8 -top-24 h-72 w-72 rounded-full border border-white/10" />
+        <div className="pointer-events-none absolute -right-1 -top-16 h-56 w-56 rounded-full border border-white/10" />
+        <p className="mb-2 text-[10px] font-semibold tracking-[0.2em] text-emerald-100/70">VISÃO GERAL DO CONSULTÓRIO</p>
+        <h1 className="text-2xl sm:text-[30px] font-semibold tracking-tight text-white">Seu consultório, em um olhar</h1>
+        <p className="relative z-10 text-sm text-emerald-50/75 mt-2 capitalize">
           {new Date().toLocaleDateString("pt-BR", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
         </p>
       </div>
@@ -78,7 +81,7 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Upcoming appointments */}
-        <div className="bg-card border border-card-border rounded-xl p-5 shadow-sm">
+        <div className="bg-card border border-card-border rounded-xl p-5 sm:p-6 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h2 className="font-semibold text-foreground flex items-center gap-2">
               <CalendarClock className="w-4 h-4 text-primary" />
@@ -108,7 +111,7 @@ export default function Dashboard() {
         </div>
 
         {/* Monthly revenue chart */}
-        <div className="bg-card border border-card-border rounded-xl p-5 shadow-sm">
+        <div className="bg-card border border-card-border rounded-xl p-5 sm:p-6 shadow-sm">
           <h2 className="font-semibold text-foreground mb-4 flex items-center gap-2">
             <DollarSign className="w-4 h-4 text-primary" />
             Faturamento mensal {new Date().getFullYear()}
@@ -146,14 +149,14 @@ function StatCard({
   "data-testid"?: string;
 }) {
   return (
-    <div className="bg-card border border-card-border rounded-xl p-5 shadow-sm" data-testid={testId}>
-      <div className="flex items-center gap-3">
-        <div className={`w-10 h-10 rounded-lg ${bg} flex items-center justify-center`}>
+    <div className="group bg-card border border-card-border rounded-2xl p-5 shadow-sm" data-testid={testId}>
+      <div className="flex items-center gap-3.5">
+        <div className={`w-11 h-11 rounded-2xl ${bg} flex items-center justify-center ring-1 ring-black/[0.025] transition-transform duration-200 group-hover:scale-105`}>
           {icon}
         </div>
-        <div>
-          <p className="text-xs text-muted-foreground">{label}</p>
-          <p className="text-xl font-bold text-foreground">{value}</p>
+        <div className="min-w-0">
+          <p className="text-[11px] font-medium text-muted-foreground">{label}</p>
+          <p className="mt-1 text-[22px] leading-none font-semibold tracking-tight text-foreground">{value}</p>
         </div>
       </div>
     </div>

@@ -74,24 +74,24 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 48 30% 97%;
-  --foreground: 170 25% 15%;
-  --border: 160 15% 85%;
+  --background: 160 22% 97%;
+  --foreground: 174 28% 14%;
+  --border: 160 14% 88%;
   --card: 0 0% 100%;
   --card-foreground: 170 25% 15%;
-  --card-border: 160 15% 88%;
-  --sidebar: 160 20% 96%;
-  --sidebar-foreground: 170 25% 20%;
-  --sidebar-border: 160 15% 87%;
-  --sidebar-primary: 160 45% 35%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 160 20% 92%;
-  --sidebar-accent-foreground: 160 45% 35%;
+  --card-border: 160 15% 90%;
+  --sidebar: 170 35% 13%;
+  --sidebar-foreground: 160 20% 92%;
+  --sidebar-border: 160 18% 24%;
+  --sidebar-primary: 158 55% 78%;
+  --sidebar-primary-foreground: 170 45% 15%;
+  --sidebar-accent: 160 20% 22%;
+  --sidebar-accent-foreground: 160 30% 94%;
   --sidebar-ring: 160 45% 35%;
   --popover: 0 0% 100%;
   --popover-foreground: 170 25% 15%;
   --popover-border: 160 15% 85%;
-  --primary: 160 45% 35%;
+  --primary: 169 55% 31%;
   --primary-foreground: 0 0% 100%;
   --secondary: 160 20% 92%;
   --secondary-foreground: 170 25% 20%;
@@ -102,14 +102,14 @@
   --destructive: 0 72% 51%;
   --destructive-foreground: 0 0% 100%;
   --input: 160 15% 82%;
-  --ring: 160 45% 35%;
-  --chart-1: 160 45% 35%;
+  --ring: 169 55% 38%;
+  --chart-1: 169 55% 34%;
   --chart-2: 200 65% 45%;
   --chart-3: 35 80% 55%;
   --chart-4: 280 45% 55%;
   --chart-5: 10 70% 55%;
 
-  --app-font-sans: 'Inter', sans-serif;
+  --app-font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --app-font-serif: Georgia, serif;
   --app-font-mono: Menlo, monospace;
   --radius: .5rem;
@@ -157,7 +157,7 @@
   --sidebar-foreground: 160 10% 85%;
   --sidebar-border: 160 15% 20%;
   --sidebar-primary: 160 40% 45%;
-  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-primary-foreground: 170 45% 15%;
   --sidebar-accent: 160 15% 18%;
   --sidebar-accent-foreground: 160 40% 70%;
   --sidebar-ring: 160 40% 45%;
@@ -197,8 +197,27 @@
     @apply border-border;
   }
 
+  html {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image: radial-gradient(ellipse at 50% -20%, rgba(16, 120, 98, 0.07), transparent 48%);
+    min-width: 320px;
+  }
+
+  ::selection {
+    background: rgba(16, 120, 98, 0.18);
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  button, a, input, select, textarea {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
@@ -280,5 +299,38 @@
   
   body {
     background: white;
+  }
+}
+
+
+/* Consistent, subtle polish across lists, forms and dashboard cards. */
+@layer components {
+  .bg-card.border-card-border.rounded-xl {
+    border-radius: 1rem;
+    box-shadow: 0 2px 5px rgba(18, 55, 48, 0.035), 0 12px 28px rgba(18, 55, 48, 0.035);
+    transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+  }
+
+  .bg-card.border-card-border.rounded-xl:hover {
+    border-color: hsl(160 18% 84%);
+    box-shadow: 0 4px 9px rgba(18, 55, 48, 0.045), 0 16px 34px rgba(18, 55, 48, 0.055);
+  }
+
+  input, select, textarea {
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
